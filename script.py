@@ -35,7 +35,7 @@ def Baum_zeichnen(t, pos, color, size, outline=None, wind=0):
     t.pencolor(outline if outline else color)
     Dreieck_fuer_Baum_zeichnen(t, size, wind)
 
-
+######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
 screen.tracer(0)
 screen.title("Weihnachtskarte")
@@ -43,10 +43,10 @@ screen.bgcolor("#b81414")
 screen.setup(width=1500, height=780, startx=0, starty=0)
 
 hintergrund = turtle.Turtle()
-hintergrund.hideturtle()
+hintergrund.speed(0)
 
 vordergrund = turtle.Turtle()
-vordergrund.hideturtle()
+hintergrund.speed(0)
 
 # Waldbooden
 hintergrund.penup()
