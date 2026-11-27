@@ -1,30 +1,56 @@
 import turtle
 import math
+import random
 
+random_allgemein_seed = random.randint(1,1000000)
 Baum_fordergrund = "#0F2A26"
 Baum_mittelgrund = "#631617"
 Baum_hintergrund = "#961E20"
 Baum_hintergrund_2 = "#7D1A1C"
 Waldbooden = "#261812"
+Reentier = "#9c866c"
 
 
 def Dreieck_fuer_Baum_zeichnen(t, size=150, wind=0):
     start_x, start_y = t.pos()
+    baum_farbe = t.fillcolor()
     for i in range(3):
         schritt = round(size / 9)
         aktuelle_size = size - i * schritt
         hoehe = aktuelle_size * (math.sqrt(3) / 2)
         hoch_gehen_distanz = hoehe * 0.55
 
+        x_etage = start_x + i * (schritt / 2) + i * wind
+        y_etage = start_y + i * hoch_gehen_distanz
+
         t.penup()
-        t.goto(start_x + i * (schritt / 2) + i * wind, start_y + i * hoch_gehen_distanz)
+        t.goto(x_etage, y_etage)
         t.pendown()
+        t.fillcolor(baum_farbe)
         t.setheading(60)
         t.begin_fill()
         for j in range(3):
             t.forward(aktuelle_size)
             t.right(120)
         t.end_fill()
+
+        schnee_size = aktuelle_size * 0.35
+        spitze_x = x_etage + (aktuelle_size / 2)
+        spitze_y = y_etage + hoehe
+
+        t.penup()
+        t.goto(spitze_x - (schnee_size / 2), spitze_y - (schnee_size * math.sqrt(3) / 2))
+        t.pendown()
+        random.seed(f"{random_allgemein_seed}_{round(start_x)}_{round(start_y)}_{i}")
+        schnee_random = random.randint(1, 100)
+        if schnee_random >= 50:
+            t.fillcolor("white")
+            t.begin_fill()
+            t.setheading(60)
+            for _ in range(3):
+                t.forward(schnee_size)
+                t.right(120)
+            t.end_fill()
 
 
 def Baum_zeichnen(t, pos, color, size, outline=None, wind=0):
@@ -44,9 +70,12 @@ screen.setup(width=1500, height=780, startx=0, starty=0)
 
 hintergrund = turtle.Turtle()
 hintergrund.speed(0)
+hintergrund.hideturtle()
 
 vordergrund = turtle.Turtle()
-hintergrund.speed(0)
+vordergrund.speed(0)
+vordergrund.hideturtle()
+
 
 # Waldbooden
 hintergrund.penup()
@@ -123,6 +152,18 @@ def animiere():
     zeit += 0.08
     screen.ontimer(animiere, 20)
 
+# Reentieere und Weihnachtsmann
+#hintergrund.penup()
+#hintergrund.goto(-60, 0)
+#hintergrund.setheading(-45)
+#hintergrund.pendown()
+#hintergrund.color(Reentier)
+#
+#hintergrund.begin_fill()
+#for _ in range(2):
+#    hintergrund.circle(25, 90)
+#    hintergrund.circle(8, 90)
+#hintergrund.end_fill()
 
 animiere()
 turtle.done()
