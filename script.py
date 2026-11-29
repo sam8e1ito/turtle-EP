@@ -3,6 +3,7 @@ import math
 import random
 from config import *
 from formen import *
+from Baum_neu import *
 
 ######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
@@ -50,22 +51,25 @@ hintergrund.end_fill()
 for i in range(6):
     posx_Baum = -750 + 250 * i
     posx_Baum_klein = -600 + 250 * i
-    Baum_zeichnen(hintergrund, (posx_Baum, -350), Baum_hintergrund, 150)
-    Baum_zeichnen(hintergrund, (posx_Baum_klein, -350), Baum_hintergrund, 90)
-# Extra Bäume
-Baum_zeichnen(hintergrund, (-820, -320), Baum_hintergrund, 210)
-Baum_zeichnen(hintergrund, (-430, -350), Baum_hintergrund, 165)
-Baum_zeichnen(hintergrund, (400, -350), Baum_hintergrund, 155)
-Baum_zeichnen(hintergrund, (650, -320), Baum_hintergrund, 200)
+    #Baum_zeichnen(hintergrund, (posx_Baum, -350), Baum_hintergrund, 150)
+    #Baum_zeichnen(hintergrund, (posx_Baum_klein, -350), Baum_hintergrund, 90)
+    Baum_neu_zeichnen(hintergrund, (posx_Baum, -220), Baum_hintergrund, 400)
+    Baum_neu_zeichnen(hintergrund, (posx_Baum_klein, -260), Baum_hintergrund, 240)
 
+# Extra Bäume
+Baum_neu_zeichnen(hintergrund, (-820, -190), Baum_hintergrund, 746)
+Baum_neu_zeichnen(hintergrund, (-430, -220), Baum_hintergrund, 580)
+Baum_neu_zeichnen(hintergrund, (400, -220), Baum_hintergrund, 603)
+Baum_neu_zeichnen(hintergrund, (650, -190), Baum_hintergrund, 720)
+#
 # Baum_Hintergrund_2
 for j in range(6):
     posx_Baum_klein_mittel = -680 + 250 * j
-    Baum_zeichnen(hintergrund, (posx_Baum_klein_mittel, -370), Baum_hintergrund_2, 100)
+    Baum_neu_zeichnen(hintergrund, (posx_Baum_klein_mittel, -280), Baum_hintergrund_2, 260)
 # Baum Hintergrund 3 ( Mittelgrund )
 for j in range(5):
     posx_Baum_mittelgrund = -550 + 250 * j
-    Baum_zeichnen(hintergrund, (posx_Baum_mittelgrund, -390), Baum_mittelgrund, 150)
+    Baum_neu_zeichnen(hintergrund, (posx_Baum_mittelgrund, -260), Baum_mittelgrund, 390)
 
 zeit = 0
 
@@ -77,20 +81,20 @@ def animiere():
 
     # Baum Fordergrund Links
     for i in range(4):
-        posx_Baum_fordergrund = -750 + 130 * i
-        groese_absteigend = 200 - 20 * i
+        posx_Baum_fordergrund = -670 + 130 * i
+        groese_absteigend = 520 - 50 * i
         wind = math.sin(zeit + i * 0.6) * 5
-        Baum_zeichnen(vordergrund, (posx_Baum_fordergrund, -400), Baum_fordergrund, groese_absteigend, "#1E4D45", wind)
+        Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_absteigend, "#1E4D45", wind)
 
     # Baum Fordergrund Rechts
     for i in range(4):
-        groese_aufsteigend = 200 - 20 * i
-        posx_Baum_fordergrund = 750 - 130 * i - groese_aufsteigend
-        wind = math.sin(zeit + i * 0.6) * 5
-        Baum_zeichnen(vordergrund, (posx_Baum_fordergrund, -400), Baum_fordergrund, groese_aufsteigend, "#1E4D45", wind)
+        groese_aufsteigend = 520 - 50 * i
+        posx_Baum_fordergrund = 670 - 130 * i
+        wind = math.cos(zeit + i * 0.6) * 5
+        Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_aufsteigend, "#1E4D45", wind)
 
     screen.update()
-    zeit += 0.08
+    zeit += 0.1
     screen.ontimer(animiere, 20)
 
 # Reentieere und Weihnachtsmann
@@ -107,4 +111,5 @@ def animiere():
 #hintergrund.end_fill()
 
 animiere()
+screen.update()
 turtle.done()
