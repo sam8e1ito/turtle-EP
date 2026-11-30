@@ -83,11 +83,17 @@ def animiere():
         Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_aufsteigend, "#1E4D45", wind)
 
     if schrift_schritt < 100:
-        turtle_schrift.clear()
-        merry_zeichnen((-150, 600 - schrift_schritt*3),(254,248,226))
+        ct_merry.clear()
+        ct_christ.clear()
+        ct_mas.clear()
+        merry_zeichnen((-150, 600 - schrift_schritt * 3), (254, 248, 226), ct_merry)
+        Christ_zeichnen((-210, 480 - schrift_schritt * 3), (254, 248, 226), ct_christ)
+        mas_zeichnen((20, 520 - schrift_schritt * 3), (254, 248, 226), ct_mas)
         schrift_schritt += 1
     elif schrift_schritt == 100:
-        farbverlauf_machen((254, 248, 226), (184, 20, 20), 100, (-150, 300))
+        farbverlauf_machen(merry_zeichnen, ct_merry, (254, 248, 226), (184, 20, 20), 400, pos=(-150, 300))
+        farbverlauf_machen(Christ_zeichnen, ct_christ, (254, 248, 226), (184, 20, 20), 400, pos=(-210, 180))
+        farbverlauf_machen(mas_zeichnen, ct_mas, (254, 248, 226), (184, 20, 20), 400, pos=(20, 220))
         schrift_schritt += 1
 
     screen.update()
