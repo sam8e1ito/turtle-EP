@@ -50,3 +50,4 @@ def Baum_zeichnen(t, pos, color, size, outline=None, wind=0):
     t.fillcolor(color)
     t.pencolor(outline if outline else color)
     Dreieck_fuer_Baum_zeichnen(t, size, wind)
+

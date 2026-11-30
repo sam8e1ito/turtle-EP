@@ -4,6 +4,7 @@ import random
 from config import *
 from formen import *
 from Baum_neu import *
+from schrift import *
 
 ######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
@@ -25,27 +26,14 @@ hintergrund.penup()
 hintergrund.goto(0, 150)
 hintergrund.setheading(180)
 hintergrund.pendown()
-hintergrund.pencolor("White")
+hintergrund.pencolor(Kreisfarbe)
 # Kreis füllen farbe
-hintergrund.fillcolor("White")
+hintergrund.fillcolor(Kreisfarbe)
 hintergrund.begin_fill()
 hintergrund.circle(300)
 hintergrund.end_fill()
 
 
-# Waldbooden
-hintergrund.penup()
-hintergrund.goto(-750, -390)
-hintergrund.setheading(0)
-hintergrund.pendown()
-hintergrund.color(Waldbooden)
-hintergrund.begin_fill()
-for _ in range(2):
-    hintergrund.forward(1500)
-    hintergrund.left(90)
-    hintergrund.forward(40)
-    hintergrund.left(90)
-hintergrund.end_fill()
 
 # Baum Hintergrund 1
 for i in range(6):
@@ -72,10 +60,11 @@ for j in range(5):
     Baum_neu_zeichnen(hintergrund, (posx_Baum_mittelgrund, -260), Baum_mittelgrund, 390)
 
 zeit = 0
-
+schrift_schritt = 0
 
 def animiere():
     global zeit
+    global schrift_schritt
     vordergrund.clear()
     vordergrund.pensize(2)
 
@@ -93,9 +82,24 @@ def animiere():
         wind = math.cos(zeit + i * 0.6) * 5
         Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_aufsteigend, "#1E4D45", wind)
 
+    if schrift_schritt < 100:
+        turtle_schrift.clear()
+        merry_zeichnen((-150, 600 - schrift_schritt*3),(254,248,226))
+        schrift_schritt += 1
+    elif schrift_schritt == 100:
+        farbverlauf_machen((254, 248, 226), (184, 20, 20), 100, (-150, 300))
+        schrift_schritt += 1
+
     screen.update()
     zeit += 0.1
     screen.ontimer(animiere, 20)
+
+#merry schhrift
+
+
+screen.tracer(0)
+
+
 
 # Reentieere und Weihnachtsmann
 #hintergrund.penup()
