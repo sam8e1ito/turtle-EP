@@ -1,8 +1,8 @@
-import turtle
-import math
-import random
-from config import *
-from formen import *
+#import turtle
+#import math
+#import random
+#from config import *
+#from formen import *
 from Baum_neu import *
 from schrift import *
 
@@ -69,11 +69,11 @@ def animiere():
     vordergrund.pensize(2)
 
     # Baum Fordergrund Links
-    for i in range(4):
-        posx_Baum_fordergrund = -670 + 130 * i
-        groese_absteigend = 520 - 50 * i
-        wind = math.sin(zeit + i * 0.6) * 5
-        Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_absteigend, "#1E4D45", wind)
+    for j in range(4):
+        posx_Baum_fordergrund = -670 + 130 * j
+        groese_absteigend = 520 - 50 * j
+        wind = math.sin(zeit + j * 0.6) * 5
+        Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + j*0.1*-210), Baum_fordergrund, groese_absteigend, "#1E4D45", wind)
 
     # Baum Fordergrund Rechts
     for i in range(4):
@@ -87,13 +87,13 @@ def animiere():
         ct_christ.clear()
         ct_mas.clear()
         merry_zeichnen((-150, 600 - schrift_schritt * 3), (254, 248, 226), ct_merry)
-        Christ_zeichnen((-210, 480 - schrift_schritt * 3), (254, 248, 226), ct_christ)
-        mas_zeichnen((20, 520 - schrift_schritt * 3), (254, 248, 226), ct_mas)
+        Christ_zeichnen((-750 + schrift_schritt * 5.4, 180), (254, 248, 226), ct_christ)
+        mas_zeichnen((750 - schrift_schritt * 7.3, 220), (254, 248, 226), ct_mas)
         schrift_schritt += 1
     elif schrift_schritt == 100:
-        farbverlauf_machen(merry_zeichnen, ct_merry, (254, 248, 226), (184, 20, 20), 400, pos=(-150, 300))
-        farbverlauf_machen(Christ_zeichnen, ct_christ, (254, 248, 226), (184, 20, 20), 400, pos=(-210, 180))
-        farbverlauf_machen(mas_zeichnen, ct_mas, (254, 248, 226), (184, 20, 20), 400, pos=(20, 220))
+        farbverlauf_machen(merry_zeichnen, ct_merry, (254, 248, 226), (184, 20, 20), 300, pos=(-150, 300))
+        farbverlauf_machen(Christ_zeichnen, ct_christ, (254, 248, 226), (184, 20, 20), 300, pos=(-210, 180))
+        farbverlauf_machen(mas_zeichnen, ct_mas, (254, 248, 226), (184, 20, 20), 300, pos=(20, 220))
         schrift_schritt += 1
 
     screen.update()
