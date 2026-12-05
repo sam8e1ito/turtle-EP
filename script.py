@@ -62,7 +62,7 @@ for j in range(5):
 zeit = 0
 schrift_schritt = 0
 
-def animiere():
+def animieren():
     global zeit
     global schrift_schritt
     vordergrund.clear()
@@ -98,7 +98,7 @@ def animiere():
 
     screen.update()
     zeit += 0.1
-    screen.ontimer(animiere, 20)
+    screen.ontimer(animieren, 20)
 
 #merry schhrift
 
@@ -120,6 +120,6 @@ screen.tracer(0)
 #    hintergrund.circle(8, 90)
 #hintergrund.end_fill()
 
-animiere()
+animieren()
 screen.update()
 turtle.done()
