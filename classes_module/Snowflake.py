@@ -1,24 +1,24 @@
 import turtle
 
 class Snowflake(turtle.Turtle):
-    def __init__(self, size, pos):
-        super().__init__()
-
-
+    def __init__(self, size, pos, color="#ffffff"):
+        super().__init__(visible=False)
         self.size = size
-        self.position = pos
-        self.bgColor = '#ffffff'
-        self.t = turtle.Turtle()
-
-
-
+        self.pos = tuple(pos)
+        self.color(color)
+        self.speed("fastest")
+        self.hideturtle()
 
     def render(self):
-        self.t.penup()
-        self.t.goto(self.position)
-        self.t.pendown()
+        """Draw the snowflake centered at ``pos`` in turtle canvas coordinates."""
+        self.penup()
+        self.goto(self.pos)  # goto uses absolute canvas coordinates
+        self.setheading(0)
+        self.pendown()
 
         for _ in range(6):
-            self.t.forward(self.size / 2)
-            self.t.backward(self.size / 2)
-            self.t.right(60)
+            self.forward(self.size / 2)
+            self.backward(self.size / 2)
+            self.right(60)
+
+        self.penup()

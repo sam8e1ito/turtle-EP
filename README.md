@@ -16,7 +16,7 @@
     - `pos` – Snowflake position (tuple of `x` and `y` coordinates)
 - [x] Implement `render()` method
 - [x] Support multiple snowflake instances with different sizes and positions
-- [ ] Generate snowflakes with absolute coordinates, instead of relative to the turtle
+- [x] Generate snowflakes at absolute canvas coordinates, independent of the turtle's previous position
 - [ ] Falling animation
 - [ ] Fade Out animation, when crossing the half of the screen height
 - [ ] Random position snowflake generation
