@@ -57,8 +57,8 @@ def Baum_neu_zeichnen(t, pos, farbe, startgroese, outline=None, wind=0, Anzahl_l
         aktuelle_y += hoehe * 0.3
 
         if i == Anzahl_layers - 1:
-            random.seed(f"{random_allgemein_seed}_{round(pos[0])}_{round(pos[1])}")
-            if random.randint(1, 100) >= 35:
+            mein_random = random.Random(f"{random_allgemein_seed}_{round(pos[0])}_{round(pos[1])}")
+            if mein_random.randint(1,100) >= 35:# macht das wie seed nur das es das andere nicht beeinflusst von random
                 t.penup()
                 t.goto(position_x, position_y)
                 t.pendown()
@@ -66,8 +66,3 @@ def Baum_neu_zeichnen(t, pos, farbe, startgroese, outline=None, wind=0, Anzahl_l
                 geschwungenes_dreieck_zeichnen(t, "White", aktuelle_groesse, winkel_steile=10, neigung=neigung)
 
             t.end_fill()
-
-
-
-
-

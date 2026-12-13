@@ -1,10 +1,10 @@
 #import turtle
 #import math
-#import random
 #from config import *
 #from formen import *
 from Baum_neu import *
 from schrift import *
+from snowflakes import Snowflake
 
 ######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
@@ -62,7 +62,19 @@ for j in range(5):
 zeit = 0
 schrift_schritt = 0
 
-def animieren():
+schneeflocken = []
+for _ in range(60):
+    x_schneeflocken = random.uniform(-750, 750)
+    y_schneeflocken = random.uniform(-390, 390)
+    groese_schneeflocken = random.uniform(10, 25)
+
+    flocke = Snowflake(size=groese_schneeflocken, pos=(x_schneeflocken, y_schneeflocken))
+    flocke.fall_speed = random.uniform(1.0, 3.0)
+    schneeflocken.append(flocke)
+
+
+
+def alles_animieren():
     global zeit
     global schrift_schritt
     vordergrund.clear()
@@ -96,9 +108,19 @@ def animieren():
         farbverlauf_machen(mas_zeichnen, ct_mas, (254, 248, 226), (184, 20, 20), 300, pos=(20, 220))
         schrift_schritt += 1
 
+    for schneeflocke in schneeflocken:
+        schneeflocke.clear()
+        x_schneeflocken, y_schneeflocken = schneeflocke.pos
+        y_schneeflocken -= schneeflocke.fall_speed #fällt mit 1 bis 3 pixel pro loop runter
+        if y_schneeflocken < -400: # wieder nach oben wenn unten aus dem bild
+            y_schneeflocken = 400
+        schneeflocke.pos = (x_schneeflocken, y_schneeflocken)
+        schneeflocke.render()
+
+
     screen.update()
     zeit += 0.1
-    screen.ontimer(animieren, 20)
+    screen.ontimer(alles_animieren, 20)
 
 #merry schhrift
 
@@ -120,6 +142,5 @@ screen.tracer(0)
 #    hintergrund.circle(8, 90)
 #hintergrund.end_fill()
 
-animieren()
-screen.update()
+alles_animieren()
 turtle.done()
