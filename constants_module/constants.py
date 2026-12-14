@@ -3,3 +3,7 @@ SCREEN = {
     'height': 780,
     'bgColor': '#b81414'
 }
+
+SNOWFLAKE_COUNT = 30
+SNOWFLAKE_SIZE_RANGE = (10, 40)
+SNOWFLAKE_BOTTOM_MARGIN = 140

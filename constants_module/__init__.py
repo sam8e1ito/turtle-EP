@@ -1,1 +1,6 @@
-from .constants import SCREEN
+from .constants import (
+    SCREEN, 
+    SNOWFLAKE_BOTTOM_MARGIN, 
+    SNOWFLAKE_COUNT, 
+    SNOWFLAKE_SIZE_RANGE
+)
