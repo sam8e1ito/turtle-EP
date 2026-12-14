@@ -9,9 +9,10 @@ class Snowflake(turtle.Turtle):
         self.speed("fastest")
         self.hideturtle()
 
-    def render(self):
+    def render(self, color="ffffff"):
         """Draw the snowflake centered at ``pos`` in turtle canvas coordinates."""
         self.penup()
+        self.pencolor(color)
         self.goto(self.pos)  # goto uses absolute canvas coordinates
         self.setheading(0)
         self.pendown()
@@ -22,3 +23,4 @@ class Snowflake(turtle.Turtle):
             self.right(60)
 
         self.penup()
+

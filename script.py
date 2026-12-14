@@ -5,6 +5,8 @@
 from Baum_neu import *
 from schrift import *
 from snowflakes import Snowflake
+from Bildschirm_2 import *
+from geschenke import *
 
 ######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
@@ -21,26 +23,38 @@ vordergrund = turtle.Turtle()
 vordergrund.speed(0)
 vordergrund.hideturtle()
 
+kreis_turtle = turtle.Turtle()
+kreis_turtle.speed(0)
+kreis_turtle.hideturtle()
+
+schlitten_turtle = turtle.Turtle()
+schlitten_turtle.speed(0)
+schlitten_turtle.hideturtle()
+schlitten_x = -1050
+schlitten_y_offset = 0
+periode_schlitten = random.uniform(0.5, 2)
+
 # Kreis für Die Mitte
-hintergrund.penup()
-hintergrund.goto(0, 150)
-hintergrund.setheading(180)
-hintergrund.pendown()
-hintergrund.pencolor(Kreisfarbe)
-# Kreis füllen farbe
-hintergrund.fillcolor(Kreisfarbe)
-hintergrund.begin_fill()
-hintergrund.circle(300)
-hintergrund.end_fill()
+def Kreis_fuer_mitte(radius=300, pos=(0,150)):
+    kreis_turtle.clear()
+    kreis_turtle.penup()
+    kreis_turtle.goto(pos)
+    kreis_turtle.setheading(180)
+    kreis_turtle.pendown()
+    kreis_turtle.pencolor(Kreisfarbe)
+    #farbe in mitte
+    kreis_turtle.fillcolor(Kreisfarbe)
+    kreis_turtle.begin_fill()
+    kreis_turtle.circle(radius)
+    kreis_turtle.end_fill()
 
 
+Kreis_fuer_mitte()
 
 # Baum Hintergrund 1
 for i in range(6):
     posx_Baum = -750 + 250 * i
     posx_Baum_klein = -600 + 250 * i
-    #Baum_zeichnen(hintergrund, (posx_Baum, -350), Baum_hintergrund, 150)
-    #Baum_zeichnen(hintergrund, (posx_Baum_klein, -350), Baum_hintergrund, 90)
     Baum_neu_zeichnen(hintergrund, (posx_Baum, -220), Baum_hintergrund, 400)
     Baum_neu_zeichnen(hintergrund, (posx_Baum_klein, -260), Baum_hintergrund, 240)
 
@@ -72,75 +86,81 @@ for _ in range(60):
     flocke.fall_speed = random.uniform(1.0, 3.0)
     schneeflocken.append(flocke)
 
+def schneeflocken_zeichnen(farbe="#ffffff"):
+    for schneeflocke in schneeflocken:
+        schneeflocke.clear()
+        x_schneeflocken, y_schneeflocken = schneeflocke.pos
+        y_schneeflocken -= schneeflocke.fall_speed
+        if y_schneeflocken < -400:
+            y_schneeflocken = 400
+        schneeflocke.pos = (x_schneeflocken, y_schneeflocken)
+        schneeflocke.render(color=farbe)
 
+durchlauf = 0
 
 def alles_animieren():
     global zeit
     global schrift_schritt
+    global schlitten_x
+    global schlitten_y_offset
+    global periode_schlitten
     vordergrund.clear()
     vordergrund.pensize(2)
+    global durchlauf
 
-    # Baum Fordergrund Links
-    for j in range(4):
-        posx_Baum_fordergrund = -670 + 130 * j
-        groese_absteigend = 520 - 50 * j
-        wind = math.sin(zeit + j * 0.6) * 5
-        Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + j*0.1*-210), Baum_fordergrund, groese_absteigend, "#1E4D45", wind)
+    if zeit <= 82.9:
+        for j in range(4):
+            posx_Baum_fordergrund = -670 + 130 * j
+            groese_absteigend = 520 - 50 * j
+            wind = math.sin(zeit + j * 0.6) * 5
+            Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + j*0.1*-210), Baum_fordergrund, groese_absteigend, "#1E4D45", wind)
 
-    # Baum Fordergrund Rechts
-    for i in range(4):
-        groese_aufsteigend = 520 - 50 * i
-        posx_Baum_fordergrund = 670 - 130 * i
-        wind = math.cos(zeit + i * 0.6) * 5
-        Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_aufsteigend, "#1E4D45", wind)
+        # Baum Fordergrund Rechts
+        for i in range(4):
+            groese_aufsteigend = 520 - 50 * i
+            posx_Baum_fordergrund = 670 - 130 * i
+            wind = math.cos(zeit + i * 0.6) * 5
+            Baum_neu_zeichnen(vordergrund, (posx_Baum_fordergrund, -210 + i*0.1*-210), Baum_fordergrund, groese_aufsteigend, "#1E4D45", wind)
 
-    if schrift_schritt < 100:
-        ct_merry.clear()
-        ct_christ.clear()
-        ct_mas.clear()
-        merry_zeichnen((-150, 600 - schrift_schritt * 3), (254, 248, 226), ct_merry)
-        Christ_zeichnen((-750 + schrift_schritt * 5.4, 180), (254, 248, 226), ct_christ)
-        mas_zeichnen((750 - schrift_schritt * 7.3, 220), (254, 248, 226), ct_mas)
-        schrift_schritt += 1
-    elif schrift_schritt == 100:
-        farbverlauf_machen(merry_zeichnen, ct_merry, (254, 248, 226), (184, 20, 20), 300, pos=(-150, 300))
-        farbverlauf_machen(Christ_zeichnen, ct_christ, (254, 248, 226), (184, 20, 20), 300, pos=(-210, 180))
-        farbverlauf_machen(mas_zeichnen, ct_mas, (254, 248, 226), (184, 20, 20), 300, pos=(20, 220))
-        schrift_schritt += 1
+        if schrift_schritt < 100:
+            ct_merry.clear()
+            ct_christ.clear()
+            ct_mas.clear()
+            merry_zeichnen((-150, 600 - schrift_schritt * 3), (254, 248, 226), ct_merry)
+            Christ_zeichnen((-750 + schrift_schritt * 5.4, 180), (254, 248, 226), ct_christ)
+            mas_zeichnen((750 - schrift_schritt * 7.3, 220), (254, 248, 226), ct_mas)
+            schrift_schritt += 1
+        elif schrift_schritt == 100:
+            farbverlauf_machen(merry_zeichnen, ct_merry, (254, 248, 226), (184, 20, 20), 300, pos=(-150, 300))
+            farbverlauf_machen(Christ_zeichnen, ct_christ, (254, 248, 226), (184, 20, 20), 300, pos=(-210, 180))
+            farbverlauf_machen(mas_zeichnen, ct_mas, (254, 248, 226), (184, 20, 20), 300, pos=(20, 220))
+            schrift_schritt += 1
 
-    for schneeflocke in schneeflocken:
-        schneeflocke.clear()
-        x_schneeflocken, y_schneeflocken = schneeflocke.pos
-        y_schneeflocken -= schneeflocke.fall_speed #fällt mit 1 bis 3 pixel pro loop runter
-        if y_schneeflocken < -400: # wieder nach oben wenn unten aus dem bild
-            y_schneeflocken = 400
-        schneeflocke.pos = (x_schneeflocken, y_schneeflocken)
-        schneeflocke.render()
+        schneeflocken_zeichnen()
+    else:
+        schneeflocken_zeichnen("#808080")
 
+    if 83 > zeit > 70:
+        Kreis_fuer_mitte(300 + (zeit - 70) * 50, (0,180+ (zeit-70) *50 ))
+
+    if zeit > 83:
+        schlitten_turtle.clear()
+        schlitten_y = math.sin(periode_schlitten*zeit) * 25
+        schlitten_zeichnen(schlitten_turtle, schlitten_x, schlitten_y + schlitten_y_offset, zeit,)
+        schlitten_x += 6
+        if durchlauf == 0:
+            geschenke_zeichnen(20)
+            durchlauf += 1
+
+        if schlitten_x > 1050:
+            schlitten_x = -1050
+            schlitten_y_offset = random.uniform(-290,300)
 
     screen.update()
     zeit += 0.1
     screen.ontimer(alles_animieren, 20)
 
-#merry schhrift
-
-
 screen.tracer(0)
-
-
-
-# Reentieere und Weihnachtsmann
-#hintergrund.penup()
-#hintergrund.goto(-60, 0)
-#hintergrund.setheading(-45)
-#hintergrund.pendown()
-#hintergrund.color(Reentier)
-#
-#hintergrund.begin_fill()
-#for _ in range(2):
-#    hintergrund.circle(25, 90)
-#    hintergrund.circle(8, 90)
-#hintergrund.end_fill()
 
 alles_animieren()
 turtle.done()
