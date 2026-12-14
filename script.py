@@ -7,6 +7,11 @@ from schrift import *
 from snowflakes import Snowflake
 from Bildschirm_2 import *
 from geschenke import *
+import os
+import winsound
+
+pfad = os.path.join(os.path.dirname(__file__), "Jingle_Bells_(instrumental_-_lyrics).wav")
+winsound.PlaySound(pfad, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
 
 ######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
