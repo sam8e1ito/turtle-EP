@@ -7,6 +7,7 @@ from Baum_neu import Baum_neu_zeichnen
 
 t = turtle.Turtle()
 t.speed(0)
+t.hideturtle()
 
 
 def rentier_zeichnen(t, rx, ry, bewegung, ist_rudolph=False):
