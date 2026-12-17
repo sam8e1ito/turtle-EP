@@ -7,11 +7,18 @@ from schrift import *
 from snowflakes import Snowflake
 from Bildschirm_2 import *
 from geschenke import *
+from schrift_2 import *
 import os
-import winsound
 
-pfad = os.path.join(os.path.dirname(__file__), "Jingle_Bells_(instrumental_-_lyrics).wav")
-winsound.PlaySound(pfad, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
+try:
+    import winsound
+    Hat_Sound = True
+except ImportError:
+    Hat_Sound = False
+
+if Hat_Sound:
+    pfad = os.path.join(os.path.dirname(__file__), "Jingle_Bells_(instrumental_-_lyrics).wav")
+    winsound.PlaySound(pfad, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_LOOP)
 
 ######WENN MAN SCREEN.TRACER(0) MACHT WIRD ES DIREKT GEZEICHNET
 screen = turtle.Screen()
@@ -102,6 +109,7 @@ def schneeflocken_zeichnen(farbe="#ffffff"):
         schneeflocke.render(color=farbe)
 
 durchlauf = 0
+feiertage_schritt = 0
 
 def alles_animieren():
     global zeit
@@ -112,6 +120,7 @@ def alles_animieren():
     vordergrund.clear()
     vordergrund.pensize(2)
     global durchlauf
+    global feiertage_schritt
 
     if zeit <= 82.9:
         for j in range(4):
@@ -150,16 +159,25 @@ def alles_animieren():
 
     if zeit > 83:
         schlitten_turtle.clear()
-        schlitten_y = math.sin(periode_schlitten*zeit) * 25
-        schlitten_zeichnen(schlitten_turtle, schlitten_x, schlitten_y + schlitten_y_offset, zeit,)
+        schlitten_y = math.sin(periode_schlitten * zeit) * 25
+        schlitten_zeichnen(schlitten_turtle, schlitten_x, schlitten_y + schlitten_y_offset, zeit)
         schlitten_x += 6
         if durchlauf == 0:
-            geschenke_zeichnen(20)
+            hintergrund_screen2()
+            Schnemaenner_zeichnen()
+            geschenke_zeichnen(15)
             durchlauf += 1
+
+        if feiertage_schritt <= 100:
+            ct_schoene.clear()
+            ct_feiertage.clear()
+            schoene_zeichnen((-1042 + feiertage_schritt * 9, 40), (184, 20, 20), ct_schoene)
+            feiertage_zeichnen((804 - feiertage_schritt * 10, -45), (184, 20, 20), ct_feiertage)
+            feiertage_schritt += 1
 
         if schlitten_x > 1050:
             schlitten_x = -1050
-            schlitten_y_offset = random.uniform(-290,300)
+            schlitten_y_offset = random.uniform(200, 260)
 
     screen.update()
     zeit += 0.1

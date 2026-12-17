@@ -85,7 +85,7 @@ def geschenke_zeichnen(amount=20):
     boden_y = -388
 
     for i in range(amount):
-        size = random.randint(70, 140)
+        size = random.uniform(100,180)
         x = -750 + i * abstand + random.uniform(-12, 12)
         x = max(-750, min(750 - size, x))
         y = boden_y + size

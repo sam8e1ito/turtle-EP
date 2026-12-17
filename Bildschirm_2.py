@@ -1,8 +1,12 @@
 import math
+import random
 import turtle
 from config import *
+from geschenke import geschenke_zeichnen
+from Baum_neu import Baum_neu_zeichnen
 
 t = turtle.Turtle()
+t.speed(0)
 
 
 def rentier_zeichnen(t, rx, ry, bewegung, ist_rudolph=False):
@@ -293,3 +297,129 @@ def schlitten_zeichnen(t, x, y, zeit=0):
   t.pendown()
   t.goto(x + 110, y + 24)
   t.goto(x + 250, y + 34)
+
+def Schneemann_zeichnen(pos, size, layers=3, color="White"):
+  t.hideturtle()
+  x, y = pos
+
+  for i in range(layers):
+    radius = size * (0.75 ** i)
+    t.penup()
+    t.goto(x, y)
+    t.setheading(0)
+    t.pencolor("gray")
+    t.fillcolor(color)
+    t.pensize(1)
+    t.pendown()
+    t.begin_fill()
+    t.circle(radius)
+    t.end_fill()
+    t.penup()
+
+    # Knöpfe und Arme (mittlere Kugel)
+    if i == layers - 2:
+      knopf = radius * 0.2
+      t.goto(x, y + radius - radius * 0.4)
+      t.dot(knopf, "Black")
+      t.goto(x, y + radius)
+      t.dot(knopf, "Black")
+      t.goto(x, y + radius + radius * 0.4)
+      t.dot(knopf, "Black")
+
+      t.pencolor("brown")
+      t.pensize(max(1, radius * 0.08))
+
+      # Rechter Arm
+      t.goto(x + radius * 0.9, y + radius * 1.1)
+      t.setheading(25)
+      t.pendown()
+      t.forward(radius * 1.1)
+      t.left(35)
+      t.forward(radius * 0.35)
+      t.backward(radius * 0.35)
+      t.right(70)
+      t.forward(radius * 0.35)
+      t.penup()
+
+      # Linker Arm
+      t.goto(x - radius * 0.9, y + radius * 1.1)
+      t.setheading(155)
+      t.pendown()
+      t.forward(radius * 1.1)
+      t.left(35)
+      t.forward(radius * 0.35)
+      t.backward(radius * 0.35)
+      t.right(70)
+      t.forward(radius * 0.35)
+      t.penup()
+
+    # Augen und Nase (Kopf)
+    if i == layers - 1:
+      auge = radius * 0.25
+      t.goto(x - radius * 0.35, y + radius * 1.25)
+      t.dot(auge, "Black")
+      t.goto(x + radius * 0.35, y + radius * 1.25)
+      t.dot(auge, "Black")
+
+      t.goto(x, y + radius * 1.05)
+      t.pencolor("orange")
+      t.fillcolor("orange")
+      t.pensize(1)
+      t.pendown()
+      t.begin_fill()
+      t.goto(x + radius * 0.95, y + radius * 0.92)
+      t.goto(x, y + radius * 0.8)
+      t.goto(x, y + radius * 1.05)
+      t.end_fill()
+      t.penup()
+
+    y += 1.7 * radius
+
+def hintergrund_screen2():
+  t.hideturtle()
+  t.pensize(1)
+
+  # Dezente Bäume im Hintergrund
+  for i in range(9):
+    x = -680 + i * 170 + random.uniform(-25, 25)
+    y = random.uniform(-125, -95)
+    groesse = random.uniform(190, 260)
+    Baum_neu_zeichnen(t, (x, y), "#E6DFC8", groesse)
+
+  # Kleine Schneehügel am Boden
+  huegel = [
+    (-600, -890, 380),
+    (-300, -865, 360),
+    (0, -925, 400),
+    (320, -880, 370),
+    (620, -890, 380),
+  ]
+  for hx, hy, r in huegel:
+    t.penup()
+    t.goto(hx, hy)
+    t.setheading(0)
+    t.pencolor("#DFD8C4")
+    t.fillcolor("White")
+    t.pensize(2)
+    t.pendown()
+    t.begin_fill()
+    t.circle(r)
+    t.end_fill()
+
+
+def Schnemaenner_zeichnen(amount=10):
+  liste = []
+  abstand = 1360 / amount
+
+  for i in range(amount):
+    x = -680 + abstand / 2 + i * abstand + random.uniform(-30, 30)
+    y = random.uniform(-280, -170)
+    size = 22 + (-170 - y) * 0.25
+    liste.append((y, x, size))
+
+  liste.sort(reverse=True)
+
+  for y, x, size in liste:
+    Schneemann_zeichnen((x, y), size, 3)
+
+
